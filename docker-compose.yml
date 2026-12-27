@@ -1,0 +1,10 @@
+# Local practice databases only. Ports are bound to this computer and differ from the defaults to avoid clashes.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_USER: agent, POSTGRES_PASSWORD: agent, POSTGRES_DB: visits}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["./sql/init:/docker-entrypoint-initdb.d:ro"]
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:27018:27017"]

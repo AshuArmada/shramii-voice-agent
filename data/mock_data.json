@@ -1,0 +1,37 @@
+{
+  "visit_date": "2026-12-29",
+  "slots": ["09-11", "11-13", "14-16", "16-18"],
+  "technicians": [
+    {"id": "T1", "name": "Ravi"}, {"id": "T2", "name": "Imran"}, {"id": "T3", "name": "Sunita"}
+  ],
+  "visits": [
+    {"id": "V01", "customer_id": "C01", "name": "Meena", "phone": "MOCK-01", "technician_id": "T1", "slot": "11-13"},
+    {"id": "V02", "customer_id": "C02", "name": "Arjun", "phone": "MOCK-02", "technician_id": "T2", "slot": "11-13"},
+    {"id": "V03", "customer_id": "C03", "name": "Farah", "phone": "MOCK-03", "technician_id": "T3", "slot": "11-13"},
+    {"id": "V04", "customer_id": "C04", "name": "Gurpreet", "phone": "MOCK-04", "technician_id": "T1", "slot": "09-11"},
+    {"id": "V05", "customer_id": "C05", "name": "Nisha", "phone": "MOCK-05", "technician_id": "T2", "slot": "09-11"},
+    {"id": "V06", "customer_id": "C06", "name": "Kabir", "phone": "MOCK-06", "technician_id": "T1", "slot": "14-16"},
+    {"id": "V07", "customer_id": "C07", "name": "Lata", "phone": "MOCK-07", "technician_id": "T2", "slot": "14-16"},
+    {"id": "V08", "customer_id": "C08", "name": "Dev", "phone": "MOCK-08", "technician_id": "T1", "slot": "16-18"},
+    {"id": "V09", "customer_id": "C09", "name": "Pooja", "phone": "MOCK-09", "technician_id": "T2", "slot": "16-18"},
+    {"id": "V10", "customer_id": "C10", "name": "Sameer", "phone": "MOCK-10", "technician_id": "T3", "slot": "09-11"}
+  ],
+  "waiting_list": [
+    {"position": 1, "customer_id": "W01", "name": "Harish", "phone": "MOCK-11", "preferred_slots": ["09-11"]},
+    {"position": 2, "customer_id": "W02", "name": "Anita", "phone": "MOCK-12", "preferred_slots": ["16-18"]},
+    {"position": 3, "customer_id": "W03", "name": "Joseph", "phone": "MOCK-13", "preferred_slots": ["14-16", "16-18"]},
+    {"position": 4, "customer_id": "W04", "name": "Rekha", "phone": "MOCK-14", "preferred_slots": ["09-11", "11-13"]}
+  ],
+  "call_scripts": {
+    "C01": {"answers": [true], "keys": ["1"], "replies": ["फ्रिज ठंडा नहीं कर रहा, शिव मंदिर के पास, 11 बजे ठीक है"]},
+    "C02": {"answers": [true], "keys": ["7", "7"], "replies": []},
+    "C03": {"answers": [false, false], "keys": [], "replies": []},
+    "C04": {"answers": [true], "keys": ["1"], "replies": ["Actually, I will not be home", "Come 4 to 6 pm. Washing machine is leaking, near City Mall"]},
+    "C05": {"answers": [true], "keys": ["3"], "replies": ["Come sometime after lunch, maybe", "2 to 4 is fine. TV has no picture, near Rose Garden"]},
+    "C06": {"answers": [true], "keys": ["3"], "replies": ["Can you come 11 to 1? AC not cooling, near Sector 17 market", "9 to 11 is ok"]},
+    "C07": {"answers": [true], "keys": ["1"], "replies": ["There is a burning smell from the microwave"]},
+    "C08": {"answers": [true], "keys": ["1"], "replies": ["How much will the repair cost?"]},
+    "C09": {"answers": [true], "keys": ["1"], "replies": ["Do not call me again"]},
+    "C10": {"answers": [true], "keys": ["2"], "replies": []}
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "visit-charge",
+    "known": true,
+    "questions": [
+      "What is the visit or inspection charge?",
+      "विज़िट या जांच का चार्ज कितना है?"
+    ],
+    "answer": "The visit and inspection charge is Rs 299. It is adjusted in the final bill if you go ahead with the repair."
+  },
+  {
+    "id": "repair-cost",
+    "known": false,
+    "questions": [
+      "How much will the repair cost? What is the total price of fixing it?",
+      "रिपेयर में कितना खर्चा आएगा?"
+    ],
+    "answer": "The repair cost is not known until a technician has checked the appliance."
+  },
+  {
+    "id": "gas-refill",
+    "known": true,
+    "questions": [
+      "What is the price of AC gas refill?",
+      "एसी गैस भरवाने का कितना लगता है?"
+    ],
+    "answer": "AC gas refill costs Rs 2,500."
+  },
+  {
+    "id": "warranty",
+    "known": true,
+    "questions": [
+      "Is there a warranty on the repair?",
+      "क्या रिपेयर पर वारंटी मिलती है?"
+    ],
+    "answer": "Repairs carry a 90-day warranty on the parts we replace."
+  },
+  {
+    "id": "payment",
+    "known": true,
+    "questions": [
+      "How can I pay? Do you accept UPI, card or cash?",
+      "पेमेंट कैसे कर सकते हैं? यूपीआई या कैश चलेगा?"
+    ],
+    "answer": "You can pay by UPI, card or cash after the visit."
+  },
+  {
+    "id": "duration",
+    "known": true,
+    "questions": [
+      "How long does a visit take?",
+      "रिपेयर में कितना समय लगता है?"
+    ],
+    "answer": "Most visits take 45 to 90 minutes."
+  },
+  {
+    "id": "timings",
+    "known": true,
+    "questions": [
+      "What are your working hours?",
+      "आप कितने बजे तक काम करते हैं?"
+    ],
+    "answer": "Technicians visit between 9 AM and 6 PM, with a break from 1 PM to 2 PM."
+  },
+  {
+    "id": "preparation",
+    "known": true,
+    "questions": [
+      "What should I do before the technician comes?",
+      "टेक्नीशियन के आने से पहले क्या करना है?"
+    ],
+    "answer": "Please switch the appliance off and keep the space around it clear."
+  }
+]
