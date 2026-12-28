@@ -63,6 +63,21 @@ python -m app.main --local
 
 The small model is weaker on Hinglish questions and on unusual descriptions of danger, so Gemini is the default.
 
+### Real phone call (optional)
+
+`--call` rings your own phone through Twilio. It always calls `MY_PHONE`, never a mock customer.
+
+1. Fill in the Twilio lines in `.env`. A trial account can only call verified numbers in your sign-up country.
+2. Twilio must be able to reach this program. Start a tunnel and copy its `https://` address into `PUBLIC_URL`. It changes every time, and a new one can take a minute to work:
+
+```
+cloudflared tunnel --url http://127.0.0.1:8080
+```
+
+3. In a second terminal: `python -m app.main --only C04 --call`
+
+Every call uses a new secret web address, and any other address is refused. What you say is sent to Twilio, the AI model and LangSmith.
+
 ## Run
 
 ```
@@ -105,7 +120,7 @@ docker compose exec mongo mongosh visits --quiet --eval "db.decisions.find({acti
 
 ## Limits
 
-- No real phone calls. A Twilio or Exotel class with the same five methods as `ScriptedPhone` would replace the simulation.
+- Calls are simulated unless `--call` is used. The Twilio line has automatic tests with simulated Twilio requests, and one real call was checked by hand. It handles one call at a time.
 - The local search is weak on Hindi typed in English letters. The AI model translates the question first; in offline mode such questions may go to a human.
 - FAQ answers follow the customer's language, but the agent's own fixed sentences are in English only.
 - Technicians are treated as equal: skills and travel time are not considered.

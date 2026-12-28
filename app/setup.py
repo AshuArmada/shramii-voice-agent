@@ -39,6 +39,25 @@ def make_model(name):
     return init_chat_model(name, temperature=0) if name.startswith("ollama:") else init_chat_model(name)
 
 
+TWILIO = ("TWILIO_ACCOUNT_SID", "TWILIO_API_KEY", "TWILIO_API_SECRET", "TWILIO_FROM", "MY_PHONE", "PUBLIC_URL")
+
+
+def twilio_settings(env=os.environ) -> dict:
+    missing = [name for name in TWILIO if not env.get(name)]
+    if missing:
+        sys.exit(f"Add these to .env first: {', '.join(missing)}")
+    return {name: env[name] for name in TWILIO}
+
+
+def build_twilio_phone():
+    from twilio.rest import Client
+
+    from app.twilio_phone import TwilioPhone
+    s = twilio_settings()
+    client = Client(s["TWILIO_API_KEY"], s["TWILIO_API_SECRET"], s["TWILIO_ACCOUNT_SID"])
+    return TwilioPhone(client, to=s["MY_PHONE"], from_=s["TWILIO_FROM"], public_url=s["PUBLIC_URL"])
+
+
 def build_understanding(offline=False, local=False, break_model=False):
     """Returns (reader, faq, label). break_model makes every read fail, to show the failure path in LangSmith."""
     name = choose_model(offline=offline, local=local)

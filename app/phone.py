@@ -1,4 +1,4 @@
-"""The phone line. Swap in a Twilio or Exotel class with the same five methods to make real calls."""
+"""The phone line. app/twilio_phone.py has the same five methods and makes real calls."""
 
 
 class ScriptedPhone:
