@@ -58,3 +58,8 @@ def test_normal_problem_is_not_danger():
 @pytest.mark.parametrize("text", ["Do not call me again", "don't call me", "मुझे दोबारा फोन मत करना", "dobara call mat karna"])
 def test_stop_requests_are_caught(text):
     assert is_stop_request(text)
+
+
+def test_offline_reader_understands_times_spoken_as_words():
+    assert read_offline("two to four is ok").preferred_slots == ["14-16"]
+    assert read_offline("do se chaar baje").preferred_slots == ["14-16"]

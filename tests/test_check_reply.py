@@ -46,3 +46,20 @@ def test_numbers_that_are_not_a_wanted_time_are_left_to_the_model():
 def test_a_vague_time_is_never_narrowed_to_one_slot():
     assert slots("sometime after lunch", ["16-18"]) == ["14-16", "16-18"]
     assert slots("it stopped yesterday morning", []) == []
+
+
+def test_times_spoken_as_words_count_like_digits():
+    for text in ("two to four is ok", "Two pm to four pm", "do se chaar baje", "दो से चार बजे ठीक है", "2 to four"):
+        assert slots(text, ["16-18"]) == ["14-16"], text
+    assert slots("eleven to one", []) == ["11-13"]
+    assert slots("not two to four, come four to six", ["14-16"]) == ["16-18"]
+
+
+def test_a_single_spoken_time_keeps_the_models_slot():
+    for text in ("three pm", "after five", "between four and six"):
+        assert slots(text, ["16-18"]) == ["16-18"], text
+
+
+def test_number_words_that_are_not_times_do_not_let_a_made_up_slot_in():
+    for text in ("okay, one minute", "the old one", "please do it", "I have two TVs"):
+        assert slots(text, ["09-11"]) == [], text

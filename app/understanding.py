@@ -82,7 +82,25 @@ REFUSED = re.compile(r"\b(not|no|busy|except|nahi)\b|n't|नहीं", re.I)
 NOT_A_CLOCK = r"(?!\s*(day|week|month|year|hour|din\b|दिन))"
 
 
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+                "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "chhe": 6, "nau": 9, "das": 10, "gyarah": 11,
+                "barah": 12, "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5, "छह": 6, "नौ": 9, "दस": 10,
+                "ग्यारह": 11, "बारह": 12}
+LETTER = r"[\w\u0900-\u097f]"  # \b does not work with Hindi vowel signs
+NUMBER = rf"(?<!{LETTER})(?:{'|'.join(NUMBER_WORDS)}|\d{{1,2}})(?!{LETTER})"
+SPOKEN_TIME = re.compile(rf"{NUMBER}\s*(?:am|pm)?\s*(?:to|se|से|and|aur|और|-)\s*{NUMBER}"
+                         rf"|{NUMBER}\s*(?:am|pm|baje|बजे|o'?clock)|(?:after|before|by|at|around)\s+{NUMBER}", re.I)
+
+
+def with_digits(text: str) -> str:
+    """'two to four' becomes '2 to 4'. Number words outside a time, such as 'one minute', are left alone."""
+    def digits(time):
+        return re.sub(NUMBER, lambda n: str(NUMBER_WORDS.get(n.group().lower(), n.group())), time.group(), flags=re.I)
+    return SPOKEN_TIME.sub(digits, text)
+
+
 def _checked_slots(reply: str, proposed: list[str]) -> list[str]:
+    reply = with_digits(reply)
     parts = [p for p in re.split(r"[,.;?!।]", reply) if not REFUSED.search(p)]
     exact = [slot for slot, p in RANGES if any(re.search(p + NOT_A_CLOCK, part, re.I) for part in parts)]
     if exact:
@@ -119,6 +137,7 @@ INTENTS = [("cancel", r"cancel|रद्द|कैंसल"),
 
 
 def _slots(text: str) -> list[str]:
+    text = with_digits(text)
     for patterns in (RANGES, TIMES):
         found = [slot for slot, p in patterns if re.search(p, text, re.I)]
         if found:
